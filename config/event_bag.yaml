@@ -1,0 +1,32 @@
+# Copyright 2026 Wimble Robotics
+# SPDX-License-Identifier: Apache-2.0
+#
+# Parameters of event_snapshot and camera_stills, at the nodes' defaults.
+# event_bag.launch.py sets recorder, ring_s, events_log (event_snapshot) and
+# topics, period_s (camera_stills) from its launch arguments; the values here
+# matter when you start the nodes yourself. See docs/PARAMETERS.md.
+
+event_snapshot:
+  ros__parameters:
+    recorder: /bag_ring               # ring recorder node; its service is <recorder>/snapshot
+    ring_s: 15.0                      # only used to warn if post_event_s is too long
+    post_event_s: 5.0                 # snapshot this long after the event
+    min_snapshot_gap_s: 8.0           # at most one snapshot this often
+    min_severity: 0                   # 0 INFO, 1 WARN, 2 ALERT, 3 CRITICAL
+    # Event kinds that never take a snapshot (an empty list cannot be written
+    # here, so this stays commented out unless you need it):
+    # ignore_kind_prefixes: ['wifi_']
+    events_log: ''                    # JSON lines; the launch file puts it in the bag folder
+    trigger_topic: /event_bag/trigger
+    save_service: /event_bag/save
+    snapshot_topic: /event_bag/snapshots
+    diagnostics_min_level: -1         # -1 off; 1 WARN, 2 ERROR, 3 STALE
+    diagnostics_topic: /diagnostics
+    # diagnostics_ignore_prefixes: ['wifi']
+
+camera_stills:
+  ros__parameters:
+    # topics: ['/camera/image_raw/compressed']   # set by the launch file's stills_topics
+    period_s: 10.0
+    output_prefix: /stills
+    image_type: compressed            # compressed (sensor_msgs/CompressedImage) or raw (Image)
